@@ -1,0 +1,79 @@
+{
+  "name": "HireSignal Weekly High-Intent B2B Outbound (Slack + Clay)",
+  "nodes": [
+    {
+      "id": "schedule-trigger",
+      "name": "Every Monday 08:00 UTC",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300],
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "triggerAtDay": [1], "triggerAtHour": 8 }]
+        }
+      }
+    },
+    {
+      "id": "hiresignal-search",
+      "name": "Fetch High-Intent Accounts (HireSignal)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300],
+      "parameters": {
+        "method": "GET",
+        "url": "https://hiresignal.dovafy.com/v1/search/companies",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "tech", "value": "snowflake,hubspot" },
+            { "name": "dept", "value": "sales" },
+            { "name": "postedWithinDays", "value": "14" },
+            { "name": "minIntent", "value": "65" },
+            { "name": "sort", "value": "intent" },
+            { "name": "limit", "value": "25" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [{ "name": "Authorization", "value": "Bearer {{$env.HIRESIGNAL_API_KEY}}" }]
+        }
+      }
+    },
+    {
+      "id": "split-items",
+      "name": "Split Matched Companies",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [720, 300],
+      "parameters": {
+        "fieldToSplitOut": "items"
+      }
+    },
+    {
+      "id": "format-slack",
+      "name": "Post Sales Digest to Slack Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [980, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.SLACK_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"text\": \"*{{$json.name}}* ({{$json.domain}}) | Intent {{$json.intentScore}}/100 | +{{$json.newJobs30d}} jobs/30d | {{$json.whyNowSummary}} -> https://hiresignal.dovafy.com/company/{{$json.slug}}\"}"
+      }
+    }
+  ],
+  "connections": {
+    "Every Monday 08:00 UTC": {
+      "main": [[{ "node": "Fetch High-Intent Accounts (HireSignal)", "type": "main", "index": 0 }]]
+    },
+    "Fetch High-Intent Accounts (HireSignal)": {
+      "main": [[{ "node": "Split Matched Companies", "type": "main", "index": 0 }]]
+    },
+    "Split Matched Companies": {
+      "main": [[{ "node": "Post Sales Digest to Slack Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

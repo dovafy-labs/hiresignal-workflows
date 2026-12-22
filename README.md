@@ -1,6 +1,15 @@
 # HireSignal Outbound Workflows (n8n, Clay & Slack)
 
-MIT-licensed starter templates connecting [HireSignal](https://hiresignal.dovafy.com) live B2B hiring intent, backend tech stack detection, and executive hiring signals to **n8n**, **Clay**, and **Slack**.
+[![Live Explorer](https://img.shields.io/badge/Live%20Explorer-hiresignal.dovafy.com-1E3A5F)](https://hiresignal.dovafy.com/explorer)
+[![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
+
+MIT-licensed starter templates connecting [HireSignal](https://hiresignal.dovafy.com) live B2B hiring intent, backend tech stack detection (235+ tools across Greenhouse, Lever & Ashby), executive hiring windows, and disclosed USD salary signals to **n8n**, **Clay**, and **Slack**.
+
+## Why Teams Use HireSignal in Clay & n8n
+
+- **Backend stacks frontend crawlers miss**: Detect `Snowflake`, `Databricks`, `dbt`, `Kubernetes`, `Terraform`, `Kafka`, `LangGraph`, `Okta`, and `SOC 2` directly from official ATS hiring requirements.
+- **Flat, predictable pricing**: Starts at `$29/mo` (or `$0.005-$0.05` pay-per-call via HTTP x402 Base USDC) instead of burning per-row enrichment credits.
+- **Zero-login preview**: Filter live accounts and download a free 5-row sample CSV anytime at [hiresignal.dovafy.com/explorer](https://hiresignal.dovafy.com/explorer).
 
 ## Included Templates
 
@@ -11,6 +20,9 @@ MIT-licensed starter templates connecting [HireSignal](https://hiresignal.dovafy
 
 - Live Explorer & Free 5-Row CSV Sample: https://hiresignal.dovafy.com/explorer
 - Live Buying Intent Radar: https://hiresignal.dovafy.com/signals
+- Weekly B2B Hiring Intent Brief: https://hiresignal.dovafy.com/digest
+- State of B2B Hiring Benchmark Report: https://hiresignal.dovafy.com/reports/state-of-b2b-hiring
+- Compare vs TheirStack / BuiltWith / Clay Enrichment: https://hiresignal.dovafy.com/compare/clay-hiring-intent
 - OpenAPI 3.1 Spec: https://hiresignal.dovafy.com/openapi.json
 - Remote MCP Server (Claude / Cursor): `https://hiresignal.dovafy.com/mcp` (`npx -y hire-signal-mcp`)
 - Pricing & Self-Serve API Keys: https://hiresignal.dovafy.com/pricing

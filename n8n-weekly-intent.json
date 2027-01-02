@@ -9,7 +9,7 @@
       "position": [200, 300],
       "parameters": {
         "rule": {
-          "interval": [{ "field": "weeks", "triggerAtDay": [1], "triggerAtHour": 8 }]
+          "interval": [{ "field": "weeks", "weeksInterval": 1, "triggerAtDay": [1], "triggerAtHour": 8, "triggerAtMinute": 0 }]
         }
       }
     },
@@ -27,16 +27,14 @@
           "parameters": [
             { "name": "tech", "value": "snowflake,hubspot" },
             { "name": "dept", "value": "sales" },
-            { "name": "postedWithinDays", "value": "14" },
+            { "name": "postedWithinDays", "value": "30" },
             { "name": "minIntent", "value": "65" },
             { "name": "sort", "value": "intent" },
             { "name": "limit", "value": "25" }
           ]
         },
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [{ "name": "Authorization", "value": "Bearer {{$env.HIRESIGNAL_API_KEY}}" }]
-        }
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       }
     },
     {
@@ -60,7 +58,8 @@
         "url": "={{$env.SLACK_WEBHOOK_URL}}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"text\": \"*{{$json.name}}* ({{$json.domain}}) | Intent {{$json.intentScore}}/100 | +{{$json.newJobs30d}} jobs/30d | {{$json.whyNowSummary}} -> https://hiresignal.dovafy.com/company/{{$json.slug}}\"}"
+        "jsonBody": "={{ JSON.stringify({ text: ($json.name + ' (' + $json.domain + ') | Intent ' + $json.intentScore + '/100 | ' + $json.newJobs30d + ' new jobs in 30 days | ' + ($json.whyNowSummary || '')).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + ' | https://hiresignal.dovafy.com/company/' + encodeURIComponent($json.slug), mrkdwn: false, unfurl_links: false, unfurl_media: false }) }}",
+        "options": { "batching": { "batch": { "batchSize": 1, "batchInterval": 1100 } } }
       }
     }
   ],
@@ -75,5 +74,5 @@
       "main": [[{ "node": "Post Sales Digest to Slack Webhook", "type": "main", "index": 0 }]]
     }
   },
-  "settings": { "executionOrder": "v1" }
+  "settings": { "executionOrder": "v1", "timezone": "UTC" }
 }

@@ -13,8 +13,18 @@ MIT-licensed starter templates connecting [HireSignal](https://hiresignal.dovafy
 
 ## Included Templates
 
-- [`n8n-weekly-intent.json`](./n8n-weekly-intent.json): Every Monday at 08:00 UTC, fetch US/EU companies using Snowflake + HubSpot that opened Sales roles in the last 14 days (Intent >= 65) and post an actionable digest to Slack.
+- [`n8n-weekly-intent.json`](./n8n-weekly-intent.json) runs on Mondays at 08:00 UTC. It sends one Slack message per match, up to 25 companies per run.
 - [`clay-waterfall-guide.md`](./clay-waterfall-guide.md): Step-by-step HTTP API column mapping for enriching up to 25 company domains per call in Clay (`POST /v1/batch/enrich`) with `intentScore`, `whyNowSummary`, `leadershipTitles`, and `complianceSignals`.
+
+## Set up the weekly n8n workflow
+
+The search looks worldwide for companies with both Snowflake and HubSpot signals, an open sales role, an intent score of at least 65 and at least one new job in the past 30 days. The new job can be in any department. No matches means no Slack messages.
+
+1. Import the JSON into n8n and leave the workflow inactive while you configure it.
+2. In **Fetch High-Intent Accounts**, select a saved **Header Auth** credential. Set the header name to `Authorization` and the value to `Bearer YOUR_HIRESIGNAL_KEY`, replacing the placeholder with your [HireSignal key](https://hiresignal.dovafy.com/account). Keep the key in the credential store.
+3. Run only the search node to check the returned `items`. A successful search uses API quota. Each result becomes a separate Slack message.
+4. The final node reads `SLACK_WEBHOOK_URL` from the n8n environment. If your instance blocks environment access, replace the URL expression with a reference to your workspace's approved secret provider. Keep the webhook URL out of shared JSON. Leave the workflow inactive until a webhook is configured.
+5. Verify the destination in a test channel before enabling the schedule. If you imported an earlier template, switch off the old schedule before activating this one.
 
 ## Quick Links
 

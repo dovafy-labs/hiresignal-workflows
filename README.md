@@ -8,7 +8,7 @@ MIT-licensed starter templates connecting [HireSignal](https://hiresignal.dovafy
 ## Why Teams Use HireSignal in Clay & n8n
 
 - **Backend stacks frontend crawlers miss**: Detect `Snowflake`, `Databricks`, `dbt`, `Kubernetes`, `Terraform`, `Kafka`, `LangGraph`, `Okta`, and `SOC 2` directly from official ATS hiring requirements.
-- **[Monthly plans](https://hiresignal.dovafy.com/pricing)** start at $19. You can also pay per call with [x402 on Base](https://hiresignal.dovafy.com/.well-known/x402), starting at $0.005 in USDC. Try the [free Sandbox](https://hiresignal.dovafy.com/account) before subscribing and review the [refund and cancellation terms](https://hiresignal.dovafy.com/legal).
+- Compare **[Monthly plans](https://hiresignal.dovafy.com/pricing)** and current allowances. You can also pay per call with [x402 on Base](https://hiresignal.dovafy.com/.well-known/x402), starting at $0.005 in USDC. Try the [free Sandbox](https://hiresignal.dovafy.com/account) before subscribing and review the [refund and cancellation terms](https://hiresignal.dovafy.com/legal).
 - **Zero-login preview**: Filter live accounts and download a free 5-row sample CSV anytime at [hiresignal.dovafy.com/explorer](https://hiresignal.dovafy.com/explorer).
 
 ## Included Templates
